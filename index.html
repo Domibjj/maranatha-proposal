@@ -7,812 +7,367 @@
 <meta name="theme-color" content="#080b10">
 <meta name="description" content="MARANATHA — Proposta de um Centro de Transformação Humana para apresentação a igrejas, patrocinadores e parceiros.">
 <title>MARANATHA | Centro de Transformação Humana</title>
-
 <style>
 :root{
-  --bg:#080b10;
-  --bg2:#101721;
-  --panel:#18212c;
-  --silver:#e6edf5;
-  --muted:#b6c3d0;
-  --line:#435366;
+--bg:#080b10;
+--bg2:#101721;
+--panel:#18212c;
+--silver:#e6edf5;
+--muted:#b6c3d0;
+--line:#435366
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{
-  margin:0;
-  background:var(--bg);
-  color:var(--silver);
-  font:16px/1.75 system-ui,-apple-system,Segoe UI,Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--silver);font:16px/1.75 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
 a{color:inherit}
 p{color:var(--muted)}
 h1,h2,h3{line-height:1.18}
-h1{
-  font-size:clamp(42px,10vw,94px);
-  letter-spacing:.11em;
-  margin:15px 0;
-}
+h1{font-size:clamp(38px,9vw,94px);letter-spacing:.1em;margin:15px 0;overflow-wrap:anywhere}
 h2{font-size:clamp(28px,5vw,46px);margin:10px 0 25px}
 h3{font-size:21px;margin:0 0 8px}
-header{
-  position:sticky;
-  top:0;
-  z-index:20;
-  background:#080b10ee;
-  border-bottom:1px solid #ffffff25;
-  backdrop-filter:blur(14px);
-  padding:12px 5%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-}
+header{position:sticky;top:0;z-index:20;background:#080b10ee;border-bottom:1px solid #ffffff25;backdrop-filter:blur(14px);padding:12px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px}
 header strong{letter-spacing:.17em;font-size:14px}
 nav{display:flex;flex-wrap:wrap;gap:12px}
 nav a{text-decoration:none;font-size:12px;color:#dbe4ee}
 .wrap{max-width:1100px;margin:auto;padding:78px 6%}
 .alt{background:var(--bg2)}
-.eyebrow{
-  font-size:12px;
-  letter-spacing:.25em;
-  text-transform:uppercase;
-  color:#a9bed2;
-}
-.hero{
-  min-height:90vh;
-  display:grid;
-  place-items:center;
-  position:relative;
-  overflow:hidden;
-  text-align:center;
-  background:radial-gradient(
-    ellipse at 50% 30%,
-    #273646,#111824 45%,#080b10 75%
-  );
-}
-.hero:before{
-  content:"";
-  position:absolute;
-  inset:-70%;
-  background:conic-gradient(
-    transparent 0 25%,
-    #ffffff12 39%,
-    transparent 52%
-  );
-  animation:spin 22s linear infinite;
-}
-.hero-inner{
-  position:relative;
-  max-width:850px;
-  padding:50px 6%;
-}
-.logo{
-  display:block;
-  margin:auto;
-  width:min(54vw,240px);
-  height:235px;
-  object-fit:contain;
-  animation:logoMove 7s ease-in-out infinite,
-            shine 4s ease-in-out infinite;
-}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#a9bed2}
+.hero{min-height:90vh;display:grid;place-items:center;position:relative;overflow:hidden;text-align:center;background:radial-gradient(ellipse at 50% 30%,#273646,#111824 45%,#080b10 75%)}
+.hero:before{content:"";position:absolute;inset:-70%;background:conic-gradient(transparent 0 25%,#ffffff12 39%,transparent 52%);animation:spin 22s linear infinite;pointer-events:none}
+.hero-inner{position:relative;max-width:850px;padding:50px 6%}
+.logo{display:block;margin:auto;width:min(54vw,240px);height:235px;object-fit:contain;animation:logoMove 7s ease-in-out infinite,shine 4s ease-in-out infinite}
 .lead{font-size:clamp(17px,2.4vw,23px)}
-.button{
-  display:inline-block;
-  border:1px solid #c5d3e1;
-  padding:11px 21px;
-  border-radius:7px;
-  text-decoration:none;
-  margin:12px 7px 0 0;
-}
+.button{display:inline-block;border:1px solid #c5d3e1;padding:11px 21px;border-radius:7px;text-decoration:none;margin:12px 7px 0 0;background:transparent;color:white;cursor:pointer;font:inherit;transition:.25s}
 .button:hover{background:#e4edf6;color:#101722}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(245px,1fr));
-  gap:17px;
-}
-.card{
-  border:1px solid var(--line);
-  background:linear-gradient(140deg,#1b2734,#111923);
-  border-radius:15px;
-  padding:25px;
-  box-shadow:0 15px 40px #0002;
-}
-.num{
-  font-size:29px;
-  font-weight:700;
-  color:#e7f1fc;
-}
-.stat{
-  font-size:clamp(30px,5vw,44px);
-  font-weight:800;
-  color:white;
-}
-.quote{
-  font-size:clamp(21px,3.2vw,30px);
-  color:#f1f6fd;
-  line-height:1.55;
-  border-left:3px solid #c3d3e5;
-  padding-left:22px;
-}
-.timeline{
-  max-width:870px;
-  margin:30px auto;
-  position:relative;
-}
-.timeline:before{
-  content:"";
-  position:absolute;
-  top:0;
-  bottom:0;
-  left:20px;
-  width:2px;
-  background:linear-gradient(#e4efff,#53677d,#e4efff);
-}
-.step{
-  position:relative;
-  margin:0 0 18px 53px;
-}
-.step:before{
-  content:"";
-  position:absolute;
-  top:27px;
-  left:-40px;
-  width:15px;
-  height:15px;
-  border-radius:50%;
-  background:#e6f0fc;
-  box-shadow:0 0 17px #d4e7ff;
-}
-.step summary{
-  font-size:18px;
-  font-weight:700;
-  cursor:pointer;
-  list-style:none;
-}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:17px}
+.card{border:1px solid var(--line);background:linear-gradient(140deg,#1b2734,#111923);border-radius:15px;padding:25px;box-shadow:0 15px 40px #0002}
+.num{font-size:29px;font-weight:700;color:#e7f1fc}
+.stat{font-size:clamp(30px,5vw,44px);font-weight:800;color:white}
+.quote{font-size:clamp(21px,3.2vw,30px);color:#f1f6fd;line-height:1.55;border-left:3px solid #c3d3e5;padding-left:22px;margin:35px 0}
+.timeline{max-width:870px;margin:30px auto;position:relative}
+.timeline:before{content:"";position:absolute;top:0;bottom:0;left:20px;width:2px;background:linear-gradient(#e4efff,#53677d,#e4efff)}
+.step{position:relative;margin:0 0 18px 53px}
+.step:before{content:"";position:absolute;top:27px;left:-40px;width:15px;height:15px;border-radius:50%;background:#e6f0fc;box-shadow:0 0 17px #d4e7ff}
+.step summary{font-size:18px;font-weight:700;cursor:pointer;list-style:none}
 .step summary::-webkit-details-marker{display:none}
 .step summary:after{content:"+";float:right}
 .step[open] summary:after{content:"−"}
 .step p{margin:12px 0 0}
-.notice{
-  padding:17px 20px;
-  border-left:3px solid #c4d2e2;
-  background:#ffffff0a;
-}
+.notice{padding:17px 20px;border-left:3px solid #c4d2e2;background:#ffffff0a;margin:25px 0}
 .notice strong{color:white}
 .small{font-size:13px;color:#b7c5d4}
-.contact-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:15px;
-}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
 .contact-grid .card{min-height:120px}
 .contact-grid a{overflow-wrap:anywhere}
-.qr{
-  width:220px;
-  max-width:100%;
-  height:auto;
-  display:block;
-  margin:18px auto;
-  background:white;
-  padding:12px;
-  border-radius:10px;
-}
+.qr{width:220px;max-width:100%;height:auto;display:block;margin:18px auto;background:white;padding:12px;border-radius:10px}
 [hidden]{display:none!important}
-.qr-missing{
-  border:1px dashed #9baec3;
-  padding:30px;
-  text-align:center;
-  border-radius:10px;
-  color:#c9d5e3;
-}
-footer{
-  text-align:center;
-  padding:45px 6%;
-  border-top:1px solid var(--line);
-}
-.reveal{
-  opacity:0;
-  transform:translateY(20px);
-  transition:opacity .65s,transform .65s;
-}
+.qr-missing{border:1px dashed #9baec3;padding:30px;text-align:center;border-radius:10px;color:#c9d5e3}
+footer{text-align:center;padding:45px 6%;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s,transform .65s}
 .reveal.show{opacity:1;transform:none}
 @keyframes logoMove{
-  0%,100%{
-    transform:perspective(800px) rotateY(-10deg) translateY(0)
-  }
-  50%{
-    transform:perspective(800px) rotateY(10deg) translateY(-12px)
-  }
+0%,100%{transform:perspective(800px) rotateY(-10deg) translateY(0)}
+50%{transform:perspective(800px) rotateY(10deg) translateY(-12px)}
 }
 @keyframes shine{
-  0%,100%{filter:drop-shadow(0 0 7px #dcecff55)}
-  50%{filter:drop-shadow(0 0 25px #f3f9ffaa)}
+0%,100%{filter:drop-shadow(0 0 7px #dcecff55)}
+50%{filter:drop-shadow(0 0 25px #f3f9ffaa)}
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 @media(max-width:600px){
-  header{align-items:flex-start}
-  nav{gap:8px}
-  .wrap{padding:57px 6%}
-  .logo{height:195px}
-  h1{letter-spacing:.055em}
-  .card{padding:20px}
+header{align-items:flex-start;flex-direction:column}
+nav{gap:8px}
+.wrap{padding:57px 6%}
+.logo{height:195px}
+h1{letter-spacing:.04em}
+.card{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){
-  *,*:before{
-    animation:none!important;
-    scroll-behavior:auto!important
-  }
-  .reveal{opacity:1;transform:none}
+*,*:before{animation:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
 }
 </style>
 </head>
-
 <body>
-
 <header>
-  <strong>MARANATHA</strong>
-  <nav>
-    <a href="#missao">Missão</a>
-    <a href="#programas">Programas</a>
-    <a href="#jornada">Jornada</a>
-    <a href="#roadmap">Roadmap</a>
-    <a href="#contato">Contato</a>
-  </nav>
+<strong>MARANATHA</strong>
+<nav>
+<a href="#missao">Missão</a>
+<a href="#programas">Programas</a>
+<a href="#jornada">Jornada</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#contato">Contato</a>
+</nav>
 </header>
-
 <main>
 
 <section class="hero">
-  <div class="hero-inner">
-    <img
-      class="logo"
-      src="MARANATHA-PROPOSAL.png"
-      alt="Emblema MARANATHA"
-    >
-    <div class="eyebrow">Fé · Dignidade · Oportunidade</div>
-    <h1>MARANATHA</h1>
-    <p class="lead">Centro de Transformação Humana</p>
-    <p class="lead">
-      <strong>
-        Onde a esperança renasce e vidas encontram um novo propósito.
-      </strong>
-    </p>
-    <p>
-      Uma visão cristã de acolhimento, desenvolvimento humano
-      e oportunidades para recomeçar.
-    </p>
-    <a class="button" href="#missao">Conheça nossa visão</a>
-    <a class="button" href="#parcerias">Seja parceiro</a>
-  </div>
+<div class="hero-inner">
+<img class="logo" src="MARANATHA-PROPOSAL.png" alt="Emblema MARANATHA">
+<div class="eyebrow">Fé · Dignidade · Oportunidade</div>
+<h1>MARANATHA</h1>
+<p class="lead">Centro de Transformação Humana</p>
+<p class="lead"><strong>Onde a esperança renasce e vidas encontram um novo propósito.</strong></p>
+<p>Uma visão cristã de acolhimento, desenvolvimento humano e oportunidades para recomeçar.</p>
+<a class="button" href="#missao">Conheça nossa visão</a>
+<a class="button" href="#parcerias">Seja parceiro</a>
+</div>
 </section>
 
 <section id="missao" class="wrap reveal">
-  <div class="eyebrow">Nossa razão de existir</div>
-  <h2>
-    O futuro de uma pessoa não precisa ser definido por seu passado.
-  </h2>
-
-  <p>
-    Existem pessoas que não perderam apenas oportunidades.
-    Perderam a confiança em si mesmas, a motivação e a capacidade
-    de imaginar um futuro diferente.
-    Muitas carregam histórias de dificuldades, rejeição e sonhos
-    interrompidos. Às vezes, o que lhes falta não é talento ou
-    capacidade, mas alguém que reconheça seu valor e lhes ofereça
-    uma oportunidade real de recomeçar.
-  </p>
-
-  <p>
-    <strong>É por essas vidas que nasce a visão do MARANATHA.</strong>
-    Inspirado pelo amor de Jesus Cristo, o projeto pretende ir além
-    da assistência pontual: acolher, ouvir, apoiar e caminhar ao lado
-    de pessoas para que redescubram seus talentos, desenvolvam
-    habilidades e encontrem caminhos possíveis para uma vida
-    com dignidade e autonomia.
-  </p>
-
-  <p>
-    Queremos transformar desânimo em motivação, insegurança em
-    confiança e sonhos esquecidos em objetivos concretos.
-    Acreditamos que cada pessoa merece ser vista não apenas
-    por suas dificuldades, mas também por seu potencial.
-  </p>
-
-  <div class="quote">
-    Não queremos apenas ajudar pessoas a enfrentar o presente.
-    Queremos ajudá-las a voltar a acreditar no futuro.
-  </div>
-
-  <p>
-    Os valores cristãos orientam esta proposta.
-    O atendimento planejado será aberto a pessoas de qualquer
-    crença, sem exigência de participação religiosa.
-  </p>
-
-  <div class="notice">
-    <strong>Projeto em desenvolvimento:</strong>
-    MARANATHA ainda não é uma associação formalmente constituída.
-    Este site apresenta uma proposta para possíveis parceiros
-    e patrocinadores; os serviços descritos ainda não estão
-    em operação.
-  </div>
+<div class="eyebrow">Nossa razão de existir</div>
+<h2>O futuro de uma pessoa não precisa ser definido por seu passado.</h2>
+<p>Existem pessoas que não perderam apenas oportunidades. Perderam a confiança em si mesmas, a motivação e a capacidade de imaginar um futuro diferente.</p>
+<p>Muitas carregam histórias de dificuldades, rejeição e sonhos interrompidos. Às vezes, o que lhes falta não é talento ou capacidade, mas alguém que reconheça seu valor e lhes ofereça uma oportunidade real de recomeçar.</p>
+<p><strong>É por essas vidas que nasce a visão do MARANATHA.</strong></p>
+<p>Inspirado pelo amor de Jesus Cristo, o projeto pretende ir além da assistência pontual: acolher, ouvir, apoiar e caminhar ao lado de pessoas para que redescubram seus talentos, desenvolvam habilidades e encontrem caminhos possíveis para uma vida com dignidade e autonomia.</p>
+<p>Queremos transformar desânimo em motivação, insegurança em confiança e sonhos esquecidos em objetivos concretos. Acreditamos que cada pessoa merece ser vista não apenas por suas dificuldades, mas também por seu potencial.</p>
+<div class="quote">Não queremos apenas ajudar pessoas a enfrentar o presente. Queremos ajudá-las a voltar a acreditar no futuro.</div>
+<p>Os valores cristãos orientam esta proposta. O atendimento planejado será aberto a pessoas de qualquer crença, sem exigência de participação religiosa.</p>
+<div class="notice"><strong>Projeto em desenvolvimento:</strong> MARANATHA ainda não é uma associação formalmente constituída. Este site apresenta uma proposta para possíveis parceiros e patrocinadores; os serviços descritos ainda não estão em operação.</div>
 </section>
 
 <section id="programas" class="alt">
-  <div class="wrap reveal">
-    <div class="eyebrow">Frentes de atuação previstas</div>
-    <h2>Uma rede de oportunidades</h2>
-
-    <div class="grid">
-      <article class="card">
-        <div class="num">01</div>
-        <h3>Acolhimento social</h3>
-        <p>
-          Escuta qualificada, orientação e encaminhamentos para
-          redes de apoio, respeitando as necessidades de cada pessoa.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="num">02</div>
-        <h3>Educação e talentos</h3>
-        <p>
-          Oficinas, atividades culturais, descoberta de aptidões
-          e desenvolvimento de competências.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="num">03</div>
-        <h3>Esporte e disciplina</h3>
-        <p>
-          Atividades físicas e artes marciais para promover
-          convivência, confiança e desenvolvimento pessoal.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="num">04</div>
-        <h3>Formação profissional</h3>
-        <p>
-          Capacitação prática, orientação para o trabalho
-          e construção de trajetórias profissionais.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="num">05</div>
-        <h3>Geração de renda</h3>
-        <p>
-          Estudo de empreendimentos sociais, incluindo um possível
-          salão social, como ponte para oportunidades econômicas.
-        </p>
-      </article>
-
-      <article class="card">
-        <div class="num">06</div>
-        <h3>Acompanhamento</h3>
-        <p>
-          Metas individuais, avaliação de progresso e conexão
-          contínua com redes de apoio.
-        </p>
-      </article>
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="eyebrow">Frentes de atuação previstas</div>
+<h2>Uma rede de oportunidades</h2>
+<div class="grid">
+<article class="card">
+<div class="num">01</div>
+<h3>Acolhimento social</h3>
+<p>Escuta qualificada, orientação e encaminhamentos para redes de apoio, respeitando as necessidades de cada pessoa.</p>
+</article>
+<article class="card">
+<div class="num">02</div>
+<h3>Educação e talentos</h3>
+<p>Oficinas, atividades culturais, descoberta de aptidões e desenvolvimento de competências.</p>
+</article>
+<article class="card">
+<div class="num">03</div>
+<h3>Esporte e disciplina</h3>
+<p>Atividades físicas e artes marciais para promover convivência, confiança e desenvolvimento pessoal.</p>
+</article>
+<article class="card">
+<div class="num">04</div>
+<h3>Formação profissional</h3>
+<p>Capacitação prática, orientação para o trabalho e construção de trajetórias profissionais.</p>
+</article>
+<article class="card">
+<div class="num">05</div>
+<h3>Geração de renda</h3>
+<p>Estudo de empreendimentos sociais, incluindo um possível salão social, como ponte para oportunidades econômicas.</p>
+</article>
+<article class="card">
+<div class="num">06</div>
+<h3>Acompanhamento</h3>
+<p>Metas individuais, avaliação de progresso e conexão contínua com redes de apoio.</p>
+</article>
+</div>
+</div>
 </section>
 
 <section id="jornada" class="wrap reveal">
-  <div class="eyebrow">Jornada de transformação humana</div>
-  <h2>Da chegada à autonomia</h2>
-
-  <p>
-    Uma jornada personalizada, não uma sequência obrigatória:
-    cada pessoa terá necessidades, capacidades e ritmos diferentes.
-    Toque em cada etapa para conhecer o objetivo e o resultado esperado.
-  </p>
-
-  <div class="timeline">
-
-    <details class="step card" open>
-      <summary>01 · Acolhimento</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        receber com respeito, ouvir a história e construir confiança.
-        <strong>Resultado esperado:</strong>
-        primeiro vínculo e identificação de necessidades imediatas.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>02 · Proteção e apoio inicial</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        identificar urgências e articular apoio adequado com
-        serviços e parceiros.
-        <strong>Resultado esperado:</strong>
-        maior estabilidade para participar das próximas atividades.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>03 · Diagnóstico individual</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        compreender contexto, interesses, dificuldades,
-        habilidades e objetivos.
-        <strong>Resultado esperado:</strong>
-        plano individual de desenvolvimento, construído com a pessoa.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>04 · Descoberta de talentos</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        explorar aptidões por meio de oficinas, esporte,
-        arte e experiências práticas.
-        <strong>Resultado esperado:</strong>
-        identificação de potencialidades e caminhos de interesse.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>05 · Educação e capacitação</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        desenvolver competências pessoais, educacionais
-        e profissionais.
-        <strong>Resultado esperado:</strong>
-        habilidades aplicáveis à vida e ao trabalho.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>06 · Oportunidades e renda</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        conectar participantes a formação complementar, emprego,
-        empreendedorismo ou iniciativas sociais.
-        <strong>Resultado esperado:</strong>
-        ampliação das oportunidades de sustento.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>07 · Autonomia e integração</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        fortalecer decisões independentes, vínculos comunitários
-        e estabilidade.
-        <strong>Resultado esperado:</strong>
-        maior capacidade de conduzir a própria trajetória.
-      </p>
-    </details>
-
-    <details class="step card">
-      <summary>08 · Acompanhamento contínuo</summary>
-      <p>
-        <strong>Objetivo:</strong>
-        acompanhar avanços, ajustar o plano quando necessário
-        e manter portas abertas.
-        <strong>Resultado esperado:</strong>
-        apoio à continuidade das conquistas.
-      </p>
-    </details>
-
-  </div>
-
-  <div class="notice">
-    Apoio social e acompanhamento podem ocorrer em várias etapas
-    simultaneamente. O avanço não depende de cumprir todas
-    as fases na mesma ordem.
-  </div>
+<div class="eyebrow">Jornada de transformação humana</div>
+<h2>Da chegada à autonomia</h2>
+<p>Uma jornada personalizada, não uma sequência obrigatória: cada pessoa terá necessidades, capacidades e ritmos diferentes. Toque em cada etapa para conhecer o objetivo e o resultado esperado.</p>
+<div class="timeline">
+<details class="step card" open>
+<summary>01 · Acolhimento</summary>
+<p><strong>Objetivo:</strong> receber com respeito, ouvir a história e construir confiança.</p>
+<p><strong>Resultado esperado:</strong> primeiro vínculo e identificação de necessidades imediatas.</p>
+</details>
+<details class="step card">
+<summary>02 · Proteção e apoio inicial</summary>
+<p><strong>Objetivo:</strong> identificar urgências e articular apoio adequado com serviços e parceiros.</p>
+<p><strong>Resultado esperado:</strong> maior estabilidade para participar das próximas atividades.</p>
+</details>
+<details class="step card">
+<summary>03 · Diagnóstico individual</summary>
+<p><strong>Objetivo:</strong> compreender contexto, interesses, dificuldades, habilidades e objetivos.</p>
+<p><strong>Resultado esperado:</strong> plano individual de desenvolvimento, construído com a pessoa.</p>
+</details>
+<details class="step card">
+<summary>04 · Descoberta de talentos</summary>
+<p><strong>Objetivo:</strong> explorar aptidões por meio de oficinas, esporte, arte e experiências práticas.</p>
+<p><strong>Resultado esperado:</strong> identificação de potencialidades e caminhos de interesse.</p>
+</details>
+<details class="step card">
+<summary>05 · Educação e capacitação</summary>
+<p><strong>Objetivo:</strong> desenvolver competências pessoais, educacionais e profissionais.</p>
+<p><strong>Resultado esperado:</strong> habilidades aplicáveis à vida e ao trabalho.</p>
+</details>
+<details class="step card">
+<summary>06 · Oportunidades e renda</summary>
+<p><strong>Objetivo:</strong> conectar participantes a formação complementar, emprego, empreendedorismo ou iniciativas sociais.</p>
+<p><strong>Resultado esperado:</strong> ampliação das oportunidades de sustento.</p>
+</details>
+<details class="step card">
+<summary>07 · Autonomia e integração</summary>
+<p><strong>Objetivo:</strong> fortalecer decisões independentes, vínculos comunitários e estabilidade.</p>
+<p><strong>Resultado esperado:</strong> maior capacidade de conduzir a própria trajetória.</p>
+</details>
+<details class="step card">
+<summary>08 · Acompanhamento contínuo</summary>
+<p><strong>Objetivo:</strong> acompanhar avanços, ajustar o plano quando necessário e manter portas abertas.</p>
+<p><strong>Resultado esperado:</strong> apoio à continuidade das conquistas.</p>
+</details>
+</div>
+<div class="notice">Apoio social e acompanhamento podem ocorrer em várias etapas simultaneamente. O avanço não depende de cumprir todas as fases na mesma ordem.</div>
 </section>
 
 <section id="roadmap" class="alt">
-  <div class="wrap reveal">
-    <div class="eyebrow">Roadmap institucional</div>
-    <h2>Como pretendemos construir o MARANATHA</h2>
-
-    <div class="timeline">
-
-      <details class="step card" open>
-        <summary>01 · Estruturação e formalização</summary>
-        <p>
-          Planejamento, constituição jurídica, governança,
-          políticas de proteção e orçamento detalhado.
-        </p>
-      </details>
-
-      <details class="step card">
-        <summary>02 · Parcerias e mobilização</summary>
-        <p>
-          Diálogo com igrejas, patrocinadores, especialistas
-          e organizações para estruturar apoio.
-        </p>
-      </details>
-
-      <details class="step card">
-        <summary>03 · Infraestrutura e equipe</summary>
-        <p>
-          Planejamento de espaço, equipamentos, processos
-          e profissionais capacitados.
-        </p>
-      </details>
-
-      <details class="step card">
-        <summary>04 · Programas-piloto</summary>
-        <p>
-          Implantação gradual de atividades prioritárias
-          com acompanhamento e critérios de segurança.
-        </p>
-      </details>
-
-      <details class="step card">
-        <summary>05 · Avaliação e transparência</summary>
-        <p>
-          Indicadores de atendimento, resultados,
-          prestação de contas e ajustes contínuos.
-        </p>
-      </details>
-
-      <details class="step card">
-        <summary>06 · Expansão sustentável</summary>
-        <p>
-          Estudo de novas unidades conforme resultados,
-          parcerias e viabilidade financeira.
-        </p>
-      </details>
-
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="eyebrow">Roadmap institucional</div>
+<h2>Como pretendemos construir o MARANATHA</h2>
+<div class="timeline">
+<details class="step card" open>
+<summary>01 · Estruturação e formalização</summary>
+<p>Planejamento, constituição jurídica, governança, políticas de proteção e orçamento detalhado.</p>
+</details>
+<details class="step card">
+<summary>02 · Parcerias e mobilização</summary>
+<p>Diálogo com igrejas, patrocinadores, especialistas e organizações para estruturar apoio.</p>
+</details>
+<details class="step card">
+<summary>03 · Infraestrutura e equipe</summary>
+<p>Planejamento de espaço, equipamentos, processos e profissionais capacitados.</p>
+</details>
+<details class="step card">
+<summary>04 · Programas-piloto</summary>
+<p>Implantação gradual de atividades prioritárias com acompanhamento e critérios de segurança.</p>
+</details>
+<details class="step card">
+<summary>05 · Avaliação e transparência</summary>
+<p>Indicadores de atendimento, resultados, prestação de contas e ajustes contínuos.</p>
+</details>
+<details class="step card">
+<summary>06 · Expansão sustentável</summary>
+<p>Estudo de novas unidades conforme resultados, parcerias e viabilidade financeira.</p>
+</details>
+</div>
+</div>
 </section>
 
 <section class="wrap reveal">
-  <div class="eyebrow">Impacto pretendido</div>
-  <h2>Metas iniciais de planejamento</h2>
-
-  <div class="grid">
-    <div class="card">
-      <div class="stat">1.000</div>
-      <p>
-        Beneficiários diretos — meta aspiracional
-        para o primeiro ano.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="stat">3.000</div>
-      <p>
-        Beneficiários indiretos — meta aspiracional
-        para o primeiro ano.
-      </p>
-    </div>
-
-    <div class="card">
-      <div class="stat">São Paulo</div>
-      <p>Local previsto para o início do projeto.</p>
-    </div>
-  </div>
-
-  <p>
-    Essas metas dependem de formalização, recursos, equipe
-    e capacidade operacional; não representam resultados
-    já alcançados.
-  </p>
+<div class="eyebrow">Impacto pretendido</div>
+<h2>Metas iniciais de planejamento</h2>
+<div class="grid">
+<div class="card">
+<div class="stat">1.000</div>
+<p>Beneficiários diretos — meta aspiracional para o primeiro ano.</p>
+</div>
+<div class="card">
+<div class="stat">3.000</div>
+<p>Beneficiários indiretos — meta aspiracional para o primeiro ano.</p>
+</div>
+<div class="card">
+<div class="stat">São Paulo</div>
+<p>Local previsto para o início do projeto.</p>
+</div>
+</div>
+<p>Essas metas dependem de formalização, recursos, equipe e capacidade operacional; não representam resultados já alcançados.</p>
 </section>
 
 <section id="parcerias" class="alt">
-  <div class="wrap reveal">
-    <div class="eyebrow">Convite aos parceiros</div>
-    <h2>Uma transformação construída em conjunto</h2>
-
-    <p>
-      Igrejas, empresas, fundações e profissionais podem
-      contribuir com recursos, conhecimento, infraestrutura,
-      formação, oportunidades e conexões.
-      A proposta é desenvolver parcerias com responsabilidades
-      claras, metas verificáveis e prestação de contas.
-    </p>
-
-    <div class="card">
-      <h3>Referência preliminar de captação</h3>
-      <div class="stat">R$ 10 milhões</div>
-      <p>
-        Objetivo de planejamento sujeito a orçamento por etapas,
-        validação de custos e compromissos formalizados.
-        Não é um valor arrecadado ou garantido.
-      </p>
-    </div>
-  </div>
+<div class="wrap reveal">
+<div class="eyebrow">Convite aos parceiros</div>
+<h2>Uma transformação construída em conjunto</h2>
+<p>Igrejas, empresas, fundações e profissionais podem contribuir com recursos, conhecimento, infraestrutura, formação, oportunidades e conexões.</p>
+<p>A proposta é desenvolver parcerias com responsabilidades claras, metas verificáveis e prestação de contas.</p>
+<div class="card">
+<h3>Referência preliminar de captação</h3>
+<div class="stat">R$ 10 milhões</div>
+<p>Objetivo de planejamento sujeito a orçamento por etapas, validação de custos e compromissos formalizados. Não é um valor arrecadado ou garantido.</p>
+</div>
+</div>
 </section>
 
 <section id="contato" class="wrap reveal">
-  <div class="eyebrow">Contato, parcerias e apoio</div>
-  <h2>Vamos conversar sobre o futuro que podemos construir</h2>
+<div class="eyebrow">Contato, parcerias e apoio</div>
+<h2>Vamos conversar sobre o futuro que podemos construir</h2>
+<p>Entre em contato para conhecer melhor a proposta, apresentar uma parceria ou conversar sobre formas de apoiar sua criação.</p>
+<div class="contact-grid">
+<div class="card">
+<h3>Instagram do projeto</h3>
+<p><a href="https://www.instagram.com/teammaranathaa/" target="_blank" rel="noopener noreferrer">@teammaranathaa</a></p>
+<h3>Instagram do idealizador</h3>
+<p><a href="https://www.instagram.com/domibjj/" target="_blank" rel="noopener noreferrer">@domibjj</a></p>
+</div>
+<div class="card">
+<h3>E-mail</h3>
+<p><a href="mailto:dominicbehpournia@gmail.com">dominicbehpournia@gmail.com</a></p>
+</div>
+<div class="card">
+<h3>WhatsApp</h3>
+<p><a href="https://wa.me/5511984206062" target="_blank" rel="noopener noreferrer">+55 11 98420-6062</a></p>
+</div>
+</div>
 
-  <p>
-    Entre em contato para conhecer melhor a proposta,
-    apresentar uma parceria ou conversar sobre formas
-    de apoiar sua criação.
-  </p>
+<h3 style="margin-top:42px">Apoie a criação do projeto</h3>
+<p>O MARANATHA está em fase de planejamento e ainda não possui conta bancária institucional. As contribuições por PIX apresentadas abaixo são direcionadas à <strong>conta pessoal do idealizador</strong>, e não à conta de uma associação registrada.</p>
 
-  <div class="contact-grid">
-
-    <div class="card">
-      <h3>Instagram do projeto</h3>
-      <p>
-        <a
-          href="https://www.instagram.com/teammaranathaa/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >@teammaranathaa</a>
-      </p>
-
-      <h3>Instagram do idealizador</h3>
-      <p>
-        <a
-          href="https://www.instagram.com/domibjj/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >@domibjj</a>
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>E-mail</h3>
-      <p>
-        <a href="mailto:dominicbehpournia@gmail.com">
-          dominicbehpournia@gmail.com
-        </a>
-      </p>
-    </div>
-
-    <div class="card">
-      <h3>WhatsApp</h3>
-      <p>
-        <a
-          href="https://wa.me/5511984206062"
-          target="_blank"
-          rel="noopener noreferrer"
-        >+55 11 98420-6062</a>
-      </p>
-    </div>
-
-  </div>
-
-  <h3 style="margin-top:42px">Apoie a criação do projeto</h3>
-
-  <p>
-    O MARANATHA está em fase de planejamento e ainda não
-    possui conta bancária institucional.
-    As contribuições por PIX apresentadas abaixo são
-    direcionadas à <strong>conta pessoal do idealizador</strong>,
-    e não à conta de uma associação registrada.
-  </p>
-
-  <div
-    class="card"
-    style="max-width:520px;margin:auto;text-align:center"
-  >
-
-    <div id="qr-placeholder" class="qr-missing">
-      QR Code PIX: imagem a inserir no site
-    </div>
-
-    <img
-      id="pix-qr"
-      class="qr"
-      src="pix-qr.png"
-      alt="QR Code PIX da conta pessoal do idealizador"
-      hidden
-    >
-
-    <p><strong>Chave PIX (celular)</strong></p>
-
-    <p
-      id="pix-key"
-      style="font-size:20px;color:#fff;font-weight:700"
-    >
-      +55 11 98420-6062
-    </p>
-
-    <button
-      class="button"
-      id="copy-pix"
-      type="button"
-      style="background:transparent;color:#fff;cursor:pointer"
-    >
-      Copiar chave PIX
-    </button>
-
-    <p
-      id="copy-status"
-      class="small"
-      aria-live="polite"
-    ></p>
-
-    <p class="small">
-      Antes de contribuir, solicite informações sobre o destinatário,
-      a finalidade dos recursos, o registro das contribuições
-      e a prestação de contas.
-      Confira o nome do recebedor no aplicativo bancário
-      antes de confirmar qualquer transferência.
-    </p>
-
-  </div>
+<div class="card" style="max-width:520px;margin:auto;text-align:center">
+<div id="qr-placeholder" class="qr-missing">QR Code PIX: imagem a inserir no site</div>
+<img id="pix-qr" class="qr" src="pix-qr.png" alt="QR Code PIX da conta pessoal do idealizador" hidden>
+<p><strong>Chave PIX (celular)</strong></p>
+<p id="pix-key" style="font-size:20px;color:#fff;font-weight:700">+55 11 98420-6062</p>
+<button class="button" id="copy-pix" type="button">Copiar chave PIX</button>
+<p id="copy-status" class="small" aria-live="polite"></p>
+<p class="small">Antes de contribuir, solicite informações sobre o destinatário, a finalidade dos recursos, o registro das contribuições e a prestação de contas. Confira o nome do recebedor no aplicativo bancário antes de confirmar qualquer transferência.</p>
+</div>
 </section>
 
 </main>
-
 <footer>
-  <strong>MARANATHA</strong>
-  <p>Centro de Transformação Humana · São Paulo, Brasil</p>
-  <small>Apresentação de projeto em desenvolvimento · 2026</small>
+<strong>MARANATHA</strong>
+<p>Centro de Transformação Humana · São Paulo, Brasil</p>
+<small>Apresentação de projeto em desenvolvimento · 2026</small>
 </footer>
 
 <script>
-const qr = document.getElementById('pix-qr');
-const placeholder = document.getElementById('qr-placeholder');
+const qr=document.getElementById('pix-qr');
+const placeholder=document.getElementById('qr-placeholder');
 
-document.getElementById('copy-pix').addEventListener(
-  'click',
-  async () => {
-    const key = '+5511984206062';
-    const status = document.getElementById('copy-status');
+function showQR(){
+qr.hidden=false;
+placeholder.hidden=true;
+}
+function hideQR(){
+qr.hidden=true;
+placeholder.hidden=false;
+}
+qr.addEventListener('load',showQR);
+qr.addEventListener('error',hideQR);
 
-    try {
-      await navigator.clipboard.writeText(key);
-      status.textContent = 'Chave PIX copiada!';
-    } catch (e) {
-      status.textContent =
-        'Selecione e copie o número acima.';
-    }
-  }
-);
-
-function showQR() {
-  qr.hidden = false;
-  placeholder.hidden = true;
+if(qr.complete){
+if(qr.naturalWidth>0){showQR()}
+else{hideQR()}
 }
 
-function hideQR() {
-  qr.hidden = true;
-  placeholder.hidden = false;
+document.getElementById('copy-pix').addEventListener('click',async()=>{
+const key='+5511984206062';
+const status=document.getElementById('copy-status');
+try{
+await navigator.clipboard.writeText(key);
+status.textContent='Chave PIX copiada!';
+}catch(e){
+status.textContent='Selecione e copie o número acima.';
 }
+});
 
-qr.addEventListener('load', showQR);
-qr.addEventListener('error', hideQR);
-
-if (qr.complete) {
-  if (qr.naturalWidth > 0) {
-    showQR();
-  } else {
-    hideQR();
-  }
+if('IntersectionObserver' in window){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+observer.unobserve(entry.target);
 }
-
-if ('IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    entries => entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('show');
-        observer.unobserve(entry.target);
-      }
-    }),
-    {threshold:0.07}
-  );
-
-  document.querySelectorAll('.reveal').forEach(
-    element => observer.observe(element)
-  );
-} else {
-  document.querySelectorAll('.reveal').forEach(
-    element => element.classList.add('show')
-  );
+});
+},{threshold:0.07});
+document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
+}else{
+document.querySelectorAll('.reveal').forEach(element=>element.classList.add('show'));
 }
 </script>
-
 </body>
 </html>
